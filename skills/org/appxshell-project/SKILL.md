@@ -18,7 +18,7 @@ The rules (which repository holds what, names, brand, languages, licenses) are i
 
 ## Naming something new
 
-1. **Read `brand/naming.md`** and check the name against existing products in `brand/products.json`, and against other companies' products: "Xshell" is already NetSarang's, which is why the brand is App X Shell.
+1. **Read `brand/naming.md`** and check the name against existing products in `brand/products.json`, and against other companies' products and trademarks: "Xshell" is NetSarang's registered trademark, which is why the brand is App X Shell, always written in full. How others may use our names is in `TRADEMARKS.md` of appxshell/xshell.app.
 2. **Propose the name and its `<id>`** to the maintainer with your recommendation; a name reaches users and app stores and is hard to take back.
 3. **Once agreed, add the product to `brand/products.json`** first, then derive everything else from it: site, repository, package and app id from the `<id>`, colour and assets from the entry.
 
@@ -32,6 +32,15 @@ The rules (which repository holds what, names, brand, languages, licenses) are i
 - **Write both languages in the same change.** If you can write only one well, say so in the pull request rather than leaving the other stale.
 - **Keep product names as they are**, in Chinese text too, and capitalised as the rules say.
 - **Wherever DSH Shell is presented**, say it is built on DeepSeek Harness and is not an official DeepSeek product, and never use DeepSeek's name or logo as a mark.
+
+## A product's website and docs
+
+Where each part goes is in [CONTRIBUTING](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.md#websites-documentation-and-agent-skills); how to write the reference and the agent skill is in `codebase-docs`.
+
+- **The website answers three questions in order**: what it is, how to get it, how to use it. The user guide is written as the tasks people come to do, one page each, not as a tour of the screens.
+- **The privacy note answers three questions plainly**: what leaves the device, where it goes (naming third parties, such as DeepSeek for DSH Shell), and what is kept and for how long. It changes in the same pull request as the behaviour it describes.
+- **Link, don't copy.** The site links to the reference and to xshell.app's brand pages; a fact written twice drifts.
+- **When a product's site goes live**, check that its entry in `brand/products.json` and its row on xshell.app link to it.
 
 ## Asking the user
 

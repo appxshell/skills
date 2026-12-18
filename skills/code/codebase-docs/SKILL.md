@@ -1,18 +1,19 @@
 ---
 name: codebase-docs
-description: Build and sharpen a project's docs, the domain model in docs/GLOSSARY.md, the architecture conventions in docs/ARCHITECTURE.md, each feature's goals and acceptance criteria in docs/specs/, and the reasons behind hard-to-undo decisions in docs/decisions/. Use when discussing codebase terminology, tech choices, contexts, directory layout, folder or file naming, layering, or seams, when making a decision that's hard to undo, when pinning down what a feature must achieve before building it, or when writing or editing any of these files. Not for designing one module's interface (codebase-design) or PR descriptions (codebase-ship).
+description: Build and sharpen a project's docs, the domain model in docs/GLOSSARY.md, the architecture conventions in docs/ARCHITECTURE.md, each feature's goals and acceptance criteria in docs/specs/, the reasons behind hard-to-undo decisions in docs/decisions/, and the reference in docs/reference/ with the agent skill generated from it. Use when discussing codebase terminology, tech choices, contexts, directory layout, folder or file naming, layering, or seams, when making a decision that's hard to undo, when pinning down what a feature must achieve before building it, when adding or changing a public API, command line, configuration or protocol, or when writing or editing any of these files. Not for designing one module's interface (codebase-design) or PR descriptions (codebase-ship).
 ---
 
 # Codebase Docs
 
 Actively build and sharpen the project's domain model and architecture as you design. This is the _active_ discipline: challenging terms, inventing edge-case scenarios, policing seams and layers, and writing the glossary and conventions down the moment they crystallise. (Merely _reading_ `docs/GLOSSARY.md` for vocabulary or `docs/ARCHITECTURE.md` for context is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model or the conventions, not just consuming them.)
 
-Four kinds of doc, four jobs:
+Five kinds of doc, five jobs:
 
 - `docs/GLOSSARY.md`: what things _are_. The language: terms, contexts, and how they relate.
 - `docs/ARCHITECTURE.md`: how the system is _built_. The conventions: stack, layout, layers, seams. Facts only, no history. It references the glossary and never redefines it.
 - `docs/specs/YYYY-MM-DD-<feature>.md` (optional): what one feature must _achieve_. Its goal, its bounds, and how its user will see it work. Dated, and never a design or a plan.
 - `docs/decisions/NNNN-<decision>.md` (optional): _why_ a hard-to-undo choice was made, so the reason outlives the conversation. `ARCHITECTURE.md` keeps only the resulting fact.
+- `docs/reference/<unit>.md`: what the project _offers_ to code and to people who script it. The one source for its names, types and defaults; the agent skill for using the project is generated from it.
 
 Where each file goes is in [CONTRIBUTING](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.md#what-every-repository-has), and these docs are English only ([Languages and documentation](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.md#languages-and-documentation)).
 
@@ -61,6 +62,12 @@ Acceptance criteria come from wherever the agreement lives: the conversation, a 
 
 Once agreed, a spec isn't rewritten to match what got built. If the goal changes, write the change into the spec with the date, so the history of the goal stays readable.
 
+### Change the reference before the code
+
+When a public API, command line, configuration or protocol changes, change its file in `docs/reference/` first, in the format in [REFERENCE-FORMAT.md](references/REFERENCE-FORMAT.md), then the code, then regenerate the agent skill's references with the project's `fix`. A name that is in the code but not in the reference, or the other way round, is a bug in whichever is behind.
+
+Keep the hand-written `SKILL.md` for the rules agents get wrong. When review or a failed run shows an agent misusing the project the same way twice, that is a rule for `SKILL.md`, stated with the right way.
+
 ## Checking code against the docs
 
 When asked to check code (a diff or the whole project), walk this list and cite `file:line` for each finding:
@@ -71,6 +78,7 @@ When asked to check code (a diff or the whole project), walk this list and cite 
 - A context reaching into another context's internals
 - A provider or concern used outside its seam
 - A name that doesn't match `docs/GLOSSARY.md`
+- A public name, option or default that differs from `docs/reference/`, or generated skill references that are out of date
 
 For each finding, say whether the code is wrong or the doc is stale. Anything the docs don't cover is a gap, not a violation.
 
