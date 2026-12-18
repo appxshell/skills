@@ -39,6 +39,8 @@ The organization's pull request template has `Why`, `Before and after`, `How it 
 
 ## Rules
 
+- **The title is a release-notes line.** One sentence, Conventional Commits form, saying what changes for users; GitHub's generated release notes list it as written.
+
 - **Acceptance criteria are verbatim.** Copy them, with their examples, from wherever the Agreement lives (the request, a handoff, the issue, or a spec), never paraphrase. A criterion that can't be answered yes or no isn't one yet.
 - **Each criterion says how it's verified.** _Automated_ names the scripted walkthrough that repeats it in CI; _manual_ says how a reviewer walks it as the user would.
 - **Out of scope is never empty.** It tells the reviewer what not to flag as missing, and what to flag as scope creep.

@@ -17,7 +17,7 @@ written once, in [CONTRIBUTING](https://github.com/appxshell/.github/blob/main/C
 | Verify       | `codebase-verify`   | Walking each acceptance criterion as its user would, with evidence       |
 | Debug        | `codebase-debug`    | Finding the cause of a failure before fixing it                          |
 | Review       | `codebase-review`   | Checking a change against the conventions and against what was agreed   |
-| Ship         | `codebase-ship`     | Commits, the pull request, merging, the changelog and releases           |
+| Ship         | `codebase-ship`     | Commits, the pull request and its title, merging, releases               |
 | App X Shell  | `appxshell-project` | Which repository a change belongs in, naming, brand assets, user text   |
 
 Each skill loads on its own when its stage comes up. `skills/code/` holds the stages any codebase has; `skills/org/`
