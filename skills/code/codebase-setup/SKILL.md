@@ -1,11 +1,11 @@
 ---
 name: codebase-setup
-description: Principles and the appxshell defaults for a project's engineering shell and for setting a repo up, covering toolchain (NSH apps included), the check, fix, and test entry points, hooks, CI, moving conventions into tools, the files a project needs, and what AGENTS.md holds, plus an evidence-based check of an existing repo. Use when starting a project, setting up or re-checking a repo, changing its stack, or touching scripts, tool config, hooks, or CI. Not for proving a change does what was agreed (codebase-verify).
+description: Principles and recommended defaults for a project's engineering shell and for setting a repo up, covering toolchain (NSH apps included), the check, fix, and test entry points, hooks, CI, moving conventions into tools, the files a project needs, and what AGENTS.md holds, plus an evidence-based check of an existing repo. Use when starting a project, setting up or re-checking a repo, changing its stack, or touching scripts, tool config, hooks, or CI. Not for proving a change does what was agreed (codebase-verify).
 ---
 
 # Codebase Setup
 
-These are principles with recommended defaults, not a template to stamp out. Follow the principle every time; take the recommendation unless the project has a reason not to, and when it does, record the reason in `docs/ARCHITECTURE.md`.
+These are principles with recommended defaults, not a template to stamp out. The organization's fixed rules (the entry points, the files every repository has, pinning NSH, CI) are in [CONTRIBUTING](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.md#code-and-checks); this skill is how to meet them well. Follow the principle every time; take the recommendation unless the project has a reason not to, and when it does, record the reason in `docs/ARCHITECTURE.md`.
 
 Project choices come first. A project that already decided keeps its decision.
 
@@ -17,7 +17,7 @@ Project choices come first. A project that already decided keeps its decision.
 - **Every file is formatted.** Code is formatted by its language's formatter. Docs and config (Markdown, JSON, YAML) are formatted too, by the same tool in every repo.
 - **One entry point, three names.** Every project exposes `check`, `fix`, and `test`, whatever runs behind them. Their contract is in [CHECKS-AND-CI.md](references/CHECKS-AND-CI.md).
 - **Start from the latest stable.** A new project or dependency takes the latest stable release of its language, toolchain, or package: it carries the most fixes, optimizations, and features. When you touch an outdated one, propose the upgrade, read its release notes for breaking changes, and run the checks after. Pre-releases only when asked.
-- **Pin what installs.** One lockfile per repo, committed, and CI installs from it. The NSH CLI too: `nsh.json`'s `nsh` key states the versions the app is written for, and CI installs one fixed version.
+- **Pin what installs.** One lockfile per repo, committed, and CI installs from it; the same goes for the NSH CLI.
 
 ## Recommended toolchains
 

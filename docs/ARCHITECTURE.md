@@ -1,21 +1,29 @@
 # Architecture
 
+## Rules and methods
+
+- **Rules live in [CONTRIBUTING](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.md)**, written once, in English and Chinese: anything every repository must do
+  the same way (pull requests, commit format, languages, required files, versions, names). Where a tool can enforce
+  one, it goes into the pull request template or CI instead.
+- **Skills hold methods**: how to do a stage of the work well. A skill links to the CONTRIBUTING section it relies on
+  and never restates the rule, so a rule changes in one place. The test: if a sentence would be wrong after a rule
+  change, it belongs in CONTRIBUTING.
+
 ## Layers
 
-- `skills/code/`: `codebase-*`, engineering conventions for every repository: nouns (`codebase-git`, `codebase-release`).
-  They reference only each other, so each works with no other skill installed, and they already carry the
-  organization's choices (pull requests only, English history, NSH, bilingual READMEs).
-- `skills/org/`: `appxshell-*`, what only App X Shell has: names, brand, which repository holds what. May point to
+- `skills/code/`: `codebase-*`, one skill per stage any codebase goes through: setup, docs, design, lang, verify,
+  debug, review, ship. They reference only each other and CONTRIBUTING, so each works with no other skill installed.
+- `skills/org/`: `appxshell-*`, what only App X Shell has: where a change goes, naming, brand assets. May point to
   `codebase-*`; `codebase-*` never point back.
-- No roles and no methodology skills: those are personal and stay in each person's own library.
+- No roles and no personal methodology: those stay in each person's own library.
 
 ## Writing a skill
 
-- **Naming**: `<area>-<one noun>` (`codebase-verify`, `appxshell-project`), the prefix set by the layer.
+- **Naming**: `<area>-<one word>` (`codebase-verify`, `appxshell-project`), the prefix set by the layer.
 - **`description`**: what it does. `Use when …`. `Not for …`, naming the sibling that does that instead.
 - **Goals and principles, not fixed recipes**: the goal is the standard, the way is a recommendation. Leave out
   commands, flags, and config an agent knows or can derive. A repository that departs records why in its own
-  `docs/ARCHITECTURE.md`; a few rules hold everywhere and say so (pull requests, English, sign-off).
+  `docs/ARCHITECTURE.md`; the rules that hold everywhere are in CONTRIBUTING, not here.
 - **Asking**: find facts yourself; bring the user only decisions that change the outcome, all at once, each with a
   recommended answer.
 - **Facts about NSH** come from NSH's docs (nsh.dev) and its own `nsh` skill; a skill here points there rather than
@@ -30,14 +38,12 @@ request here that applies it by hand and notes the upstream commit; there is no 
 
 What changed from upstream:
 
-- `codebase-git`: every change through a pull request, English for all history, branch names `<type>/<topic>`, a
-  section on DCO sign-off, and the PR format mapped onto the organization's template.
-- `codebase-setup`: an NSH row in the toolchain table and NSH pinning; README pairs, the social preview, `LICENSE` and
-  `NOTICE`, and `CHANGELOG.md` among the files a project needs; `AGENTS.md` in English pointing here; the workflow-scope
-  rule for CI files.
+- Rules moved out to CONTRIBUTING; each skill links to the section it relies on.
+- `codebase-git` and a new release skill merged into `codebase-ship`, covering commit to release; the NSH release facts
+  are in its `references/NSH-RELEASES.md`.
+- `codebase-design`: the same principles in half the length (no diagrams, no separate relationships section).
+- `codebase-setup`: an NSH row in the toolchain table; `AGENTS.md` points to CONTRIBUTING instead of restating rules.
 - `codebase-lang`: NSH TSX is not React; NSH's own skill applies there.
-- `codebase-docs`: contributor docs are English only.
 - `codebase-verify`: walking NSH apps on the platforms a change touches.
 - `codebase-debug`: description in the `Use when` form.
-- `codebase-release`: new.
 - Left out: the eval cases (`evals/`), which need SkillEvaluator.

@@ -1,6 +1,6 @@
 ---
 name: codebase-docs
-description: Build and sharpen a project's docs, the domain model in docs/GLOSSARY.md, the architecture conventions in docs/ARCHITECTURE.md, each feature's goals and acceptance criteria in docs/specs/, and the reasons behind hard-to-undo decisions in docs/decisions/. Use when discussing codebase terminology, tech choices, contexts, directory layout, folder or file naming, layering, or seams, when making a decision that's hard to undo, when pinning down what a feature must achieve before building it, or when writing or editing any of these files. Not for designing one module's interface (codebase-design) or PR descriptions (codebase-git).
+description: Build and sharpen a project's docs, the domain model in docs/GLOSSARY.md, the architecture conventions in docs/ARCHITECTURE.md, each feature's goals and acceptance criteria in docs/specs/, and the reasons behind hard-to-undo decisions in docs/decisions/. Use when discussing codebase terminology, tech choices, contexts, directory layout, folder or file naming, layering, or seams, when making a decision that's hard to undo, when pinning down what a feature must achieve before building it, or when writing or editing any of these files. Not for designing one module's interface (codebase-design) or PR descriptions (codebase-ship).
 ---
 
 # Codebase Docs
@@ -14,21 +14,7 @@ Four kinds of doc, four jobs:
 - `docs/specs/YYYY-MM-DD-<feature>.md` (optional): what one feature must _achieve_. Its goal, its bounds, and how its user will see it work. Dated, and never a design or a plan.
 - `docs/decisions/NNNN-<decision>.md` (optional): _why_ a hard-to-undo choice was made, so the reason outlives the conversation. `ARCHITECTURE.md` keeps only the resulting fact.
 
-## File structure
-
-```
-/
-├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── GLOSSARY.md
-│   ├── decisions/
-│   │   └── 0001-postgres-over-sqlite.md
-│   └── specs/
-│       └── 2026-11-13-org-audit-log.md
-└── src/
-```
-
-These docs are for contributors and agents, so they are written in English only, one copy each. What users read (READMEs, websites, user guides) comes in English and Simplified Chinese instead, and product names are never translated.
+Where each file goes is in [CONTRIBUTING](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.md#what-every-repository-has), and these docs are English only ([Languages and documentation](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.md#languages-and-documentation)).
 
 Create files lazily: only when you have something to write. If no `docs/GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/ARCHITECTURE.md` exists, create it when the first convention is settled. Create a spec when a feature is big enough that its goal needs agreeing before anyone builds it, and a decision record when a choice would be hard to undo.
 

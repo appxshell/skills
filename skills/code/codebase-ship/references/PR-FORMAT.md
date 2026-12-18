@@ -2,7 +2,7 @@
 
 A PR description carries the Agreement a reviewer checks the diff against. Write it so someone who never saw the conversation can say, criterion by criterion, whether the diff does what was asked.
 
-appxshell repositories have a pull request template with `Why`, `Before and after`, `How it was verified`, `Out of scope`, and a checklist. Keep those headings and the checklist, ticking only what is true. `Before and after` is the `Evidence` below; add `Acceptance criteria`, `Summary`, and `Merge danger` where the change has them. The description is in English.
+The organization's pull request template has `Why`, `Before and after`, `How it was verified`, `Out of scope`, and a checklist. Keep those headings and the checklist, ticking only what is true. `Before and after` is the `Evidence` below; add `Acceptance criteria`, `Summary`, and `Merge danger` where the change has them.
 
 ## Structure
 
