@@ -12,8 +12,8 @@ The App X Shell organization's conventions as Agent Skills: `skills/code/` (`cod
 ## Working here
 
 - These skills follow themselves: pull requests only, English history, the rules in `skills/`.
-- `CONTRIBUTING.md` in appxshell/.github says the same rules for people. A change to a rule goes with a matching
-  change there, in its English and Chinese copies.
+- Rules live only in `CONTRIBUTING.md` of appxshell/.github. A skill links to the section it needs and never restates
+  a rule; when you find one restated here, replace it with the link.
 - Skill bodies are English. The README comes in English and Chinese.
 
 ## Constraints

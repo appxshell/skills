@@ -15,19 +15,7 @@ The same flow for a new repo and an existing one, and safe to re-run:
 
 ### What a project needs
 
-Each need has a recommended file. None is required for its own sake: a missing one matters only when its absence causes a real problem (see Checking a repo).
-
-| Need                                           | Recommended                                                                                                |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| People understand what it is and how to run it | `README.md` in English and `README.zh.md` in Simplified Chinese, linked to each other under the title, with `docs/social-preview.png` (1280×640) shown below the links |
-| Agents know how to work here                   | `AGENTS.md`, with `CLAUDE.md` as one line: `@AGENTS.md`                                                    |
-| The license is clear                           | `LICENSE` (Apache-2.0) and `NOTICE`, which says the App X Shell name and logo are not licensed with the code |
-| Users can see what changed                     | `CHANGELOG.md`, once the project releases anything (the `codebase-release` skill)                         |
-| Terms and structure are written down           | `docs/GLOSSARY.md` and `docs/ARCHITECTURE.md`, once there's something to write (the `codebase-docs` skill) |
-| Installs reproduce                             | A committed lockfile                                                                                       |
-| It checks itself                               | The `check`, `fix`, and `test` entry points ([CHECKS-AND-CI.md](CHECKS-AND-CI.md))                         |
-| Every change is verified the same way          | One CI workflow that calls the entry points                                                                |
-| Acceptance worth repeating stays repeatable    | Scripted walkthroughs, e.g. in `tests/`                                                                    |
+The files every repository has are listed in [CONTRIBUTING](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.md#what-every-repository-has). Behind each is a need (people know what it is, agents know how to work here, the license is clear, installs reproduce, it checks itself); add a file when its need is real, and a missing one matters only when its absence causes a real problem (see Checking a repo). Beyond that list, acceptance worth repeating stays repeatable as scripted walkthroughs, e.g. in `tests/`.
 
 ### AGENTS.md
 
@@ -35,11 +23,9 @@ Each need has a recommended file. None is required for its own sake: a missing o
 
 - **What this is**: one sentence.
 - **Commands**: the entry points (`check`, `fix`, `test`, plus `dev` or `run`), one line each on what they do. Never the tool commands behind them.
-- **Working here**: the facts that vary by repo: where issues live, where Agreements are kept, which other appxshell repositories it depends on. Languages don't vary: history and contributor docs are English, user-facing docs come in English and Chinese. When one of these grows past a few lines, move it to its own file and leave a one-line pointer.
+- **Working here**: the facts that vary by repo: where issues live, where Agreements are kept, which other appxshell repositories it depends on. Not the organization's rules: one line points to CONTRIBUTING instead of restating them. When one of these grows past a few lines, move it to its own file and leave a one-line pointer.
 - **Constraints**: what an agent can't recover from the code and mustn't get wrong, each routed to when it matters ("When touching `apps/client/`, read its `AGENTS.md` first"). Once a tool can enforce one, move it into `check` and delete the line.
 - **Where to read**: `docs/GLOSSARY.md`, `docs/ARCHITECTURE.md`, then one pointer per area with its own `AGENTS.md` or README.
-- **The organization's conventions**: one line saying the repository follows [appxshell/skills](https://github.com/appxshell/skills), installed with `npx skills add appxshell/skills`.
-
-`AGENTS.md` is written in English.
+- **The organization's conventions**: one line pointing to CONTRIBUTING for the rules and to [appxshell/skills](https://github.com/appxshell/skills) (`npx skills add appxshell/skills`) for how to work.
 
 **Make sure it's read.** `AGENTS.md` is the one source; `CLAUDE.md` only points to it. Check that every agent tool in use actually loads it, nested files included: a root `CLAUDE.md` with its own content can stop a tool from reading `AGENTS.md` below it.

@@ -28,7 +28,7 @@ When the caller asks to review an area of the codebase rather than a change, rev
 
 ### 3. Collect the Agreement
 
-The acceptance criteria, quoted verbatim, from the PR description's `## Acceptance criteria` (the format in the `codebase-git` skill), any spec in `docs/specs/`, and its linked issues, or wherever the user points. Use the PR's `## Out of scope` to tell scope creep from deliberate omissions.
+The acceptance criteria, quoted verbatim, from the PR description's `## Acceptance criteria` (the format in the `codebase-ship` skill), any spec in `docs/specs/`, and its linked issues, or wherever the user points. Use the PR's `## Out of scope` to tell scope creep from deliberate omissions.
 
 If there's none, the **Agreement** axis skips and reports "no Agreement available".
 
@@ -36,7 +36,7 @@ If there's none, the **Agreement** axis skips and reports "no Agreement availabl
 
 - `docs/ARCHITECTURE.md` and `docs/GLOSSARY.md`, checked with the list in the `codebase-docs` skill
 - The `codebase-lang` skill and the reference for each language in the diff
-- The `codebase-setup` skill for entry points, hooks, and CI in the diff, and the `codebase-git` skill for its commits
+- The `codebase-setup` skill for entry points, hooks, and CI in the diff, and CONTRIBUTING with the `codebase-ship` skill for its commits
 - A **smell baseline**: Fowler's code smells (_Refactoring_, ch.3), which apply even when the project documents nothing. The project's documented conventions override them, and each one is a labelled judgement call ("possible Feature Envy"), never a hard violation. Skip anything tooling already enforces.
 
 ### 5. Run both axes

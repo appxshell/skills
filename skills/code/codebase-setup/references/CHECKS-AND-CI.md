@@ -40,7 +40,7 @@ Principles:
 - **Red means not ready.** A failing check is a reason to stop, not something to call "unrelated".
 - **Don't spend time on runs nobody will read.** Cancel superseded runs, cache what installs, skip changes that can't break anything, and bound how long a job may hang.
 - **Keep actions current.** Use their latest major versions when you touch a workflow.
-- **Workflow files need the `workflow` scope.** If your token can't push `.github/workflows/*`, don't work around it: put the whole file in the pull request description and ask a maintainer to add it.
+- **If your token can't push `.github/workflows/*`**, don't work around it: CONTRIBUTING says how a maintainer adds it.
 
 ### Machine over prose
 

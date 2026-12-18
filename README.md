@@ -4,17 +4,24 @@ English | [简体中文](README.zh.md)
 
 ![appxshell/skills](docs/social-preview.png)
 
-The conventions of every App X Shell repository, as [Agent Skills](https://agentskills.io) for Claude Code, Codex, pi,
-and any agent that reads them. The same rules for people are in
-[CONTRIBUTING](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.md).
+How to do the work in every App X Shell repository, as [Agent Skills](https://agentskills.io) for Claude Code, Codex,
+pi, and any agent that reads them. The rules themselves (pull requests, commits, languages, files, releases, names) are
+written once, in [CONTRIBUTING](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.md); these skills link to them and add how to do each stage well.
 
-| Layer          | What's in it                                                                                                                                                         |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `skills/code/` | How every repository is built and changed: `codebase-setup`, `codebase-docs`, `codebase-design`, `codebase-lang`, `codebase-verify`, `codebase-debug`, `codebase-git`, `codebase-review`, `codebase-release` |
-| `skills/org/`  | What only App X Shell has: `appxshell-project` (names and brand, which repository holds what, languages, notices)                                                    |
+| Stage        | Skill               | What it helps with                                                       |
+| ------------ | ------------------- | ------------------------------------------------------------------------ |
+| Start        | `codebase-setup`    | Toolchain, the `check`/`fix`/`test` entry points, CI, `AGENTS.md`        |
+| Define       | `codebase-docs`     | Terms, architecture, a feature's goal and acceptance criteria, decisions |
+| Design       | `codebase-design`   | Deep modules and where their seams go                                    |
+| Build        | `codebase-lang`     | What formatters and linters won't catch in TypeScript, Rust and Python   |
+| Verify       | `codebase-verify`   | Walking each acceptance criterion as its user would, with evidence       |
+| Debug        | `codebase-debug`    | Finding the cause of a failure before fixing it                          |
+| Review       | `codebase-review`   | Checking a change against the conventions and against what was agreed   |
+| Ship         | `codebase-ship`     | Commits, the pull request, merging, the changelog and releases           |
+| App X Shell  | `appxshell-project` | Which repository a change belongs in, naming, brand assets, user text   |
 
-Each skill loads on its own when the work calls for it: `codebase-git` when you commit or open a pull request,
-`codebase-release` when you cut a release, `appxshell-project` when you name something or write text users read.
+Each skill loads on its own when its stage comes up. `skills/code/` holds the stages any codebase has; `skills/org/`
+holds what only App X Shell has.
 
 ## Install
 

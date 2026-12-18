@@ -4,17 +4,23 @@
 
 ![appxshell/skills](docs/social-preview.png)
 
-App X Shell 所有仓库共用的规范，写成 [Agent Skills](https://agentskills.io)，Claude Code、Codex、pi 以及其他读取
-Agent Skills 的 Agent 都能用。同一套规则给人看的版本在
-[CONTRIBUTING](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.zh.md)。
+App X Shell 每个仓库里"怎么把活干好"，写成 [Agent Skills](https://agentskills.io)，Claude Code、Codex、pi 以及其他
+读取 Agent Skills 的 Agent 都能用。规范本身（PR、提交、语言、必备文件、发布、命名）只写在
+[CONTRIBUTING](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.zh.md) 一处；技能只链接过去，补充每个阶段怎么做好。
 
-| 层             | 内容                                                                                                                                                         |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `skills/code/` | 每个仓库怎么搭、怎么改：`codebase-setup`、`codebase-docs`、`codebase-design`、`codebase-lang`、`codebase-verify`、`codebase-debug`、`codebase-git`、`codebase-review`、`codebase-release` |
-| `skills/org/`  | App X Shell 独有的规则：`appxshell-project`（名称和品牌、哪个仓库放什么、语言、许可声明）                                                                   |
+| 阶段        | 技能                | 管什么                                                       |
+| ----------- | ------------------- | ------------------------------------------------------------ |
+| 起步        | `codebase-setup`    | 工具链、`check`/`fix`/`test` 入口、CI、`AGENTS.md`           |
+| 定义需求    | `codebase-docs`     | 术语、架构、功能目标和验收标准、决策记录                     |
+| 设计        | `codebase-design`   | 深模块，接缝放在哪里                                         |
+| 编码        | `codebase-lang`     | TypeScript、Rust、Python 里格式化和 lint 查不出的问题        |
+| 验证        | `codebase-verify`   | 像用户一样走一遍每条验收标准，留下证据                       |
+| 排错        | `codebase-debug`    | 先找到原因再修                                               |
+| 评审        | `codebase-review`   | 对照规范、对照约定，分两条线评审                             |
+| 交付        | `codebase-ship`     | 提交、PR、合并、CHANGELOG 和发布                             |
+| App X Shell | `appxshell-project` | 改动该放哪个仓库、起名、品牌素材、给用户看的文字             |
 
-技能会在用得上时自己加载：提交或开 PR 时是 `codebase-git`，发布时是 `codebase-release`，给东西起名或写给用户看的
-文字时是 `appxshell-project`。
+技能会在对应阶段自己加载。`skills/code/` 是任何代码库都有的阶段，`skills/org/` 是 App X Shell 独有的部分。
 
 ## 安装
 
