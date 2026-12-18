@@ -1,13 +1,13 @@
 ---
 name: codebase-ship
-description: How to take a change from the working tree to users, scoping it, committing it, opening and merging its pull request, and releasing it, with the organization's rules linked rather than repeated. Use when scoping a change, writing a commit message, naming a branch, writing a PR description, merging, adding a CHANGELOG line, or cutting a release. Not for reviewing a PR (codebase-review) or setting up CI (codebase-setup).
+description: How to take a change from the working tree to users, scoping it, committing it, opening and merging its pull request, and releasing it, with the organization's rules linked rather than repeated. Use when scoping a change, writing a commit message, naming a branch, titling or describing a PR, merging, or cutting a release. Not for reviewing a PR (codebase-review) or setting up CI (codebase-setup).
 ---
 
 # Codebase Ship
 
 History and releases are read by people who weren't there. The goal: from `git log` alone anyone can tell what changed and where, from a PR alone what was agreed and whether it was met, and from a version number whether upgrading may break them.
 
-The rules (Conventional Commits, branch names, English, pull requests only, rebase merge, sign-off, SemVer, the changelog format, release steps) are in [CONTRIBUTING](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.md#branches-commits-and-pull-requests) and its [Versions and releases](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.md#versions-and-releases) section. Follow them as written; this skill is how to do each step well.
+The rules (Conventional Commits, branch names, English, pull requests only, rebase merge, sign-off, SemVer, release notes, release steps) are in [CONTRIBUTING](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.md#branches-commits-and-pull-requests) and its [Versions and releases](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.md#versions-and-releases) section. Follow them as written; this skill is how to do each step well.
 
 ## Scope the change
 
@@ -46,8 +46,8 @@ Merge once CI is green and the maintainer has said so for this pull request. Red
 **Goal:** what was tested is exactly what ships, and users learn what changed for them without reading commits.
 
 - **Decide what the change is to its users** before the version: does anything they relied on now work differently? That decides MAJOR, MINOR or PATCH. When unsure, it's a decision for the maintainer.
-- **Write the CHANGELOG line for the reader of the release**, not the reviewer: what they can now do, or what now behaves differently, and for a breaking change what they must do. Link the pull request. It lands with the change, in the same pull request.
-- **Cut the release from `main`** with the release pull request the rules describe, then tag and publish from the merged commit. A broken release is followed by a new one, never by moving the tag.
+- **Title the pull request for the reader of the release**, not the reviewer: GitHub's generated release notes are the merged pull requests' titles, so the title is the one sentence users get. Say what they can now do or what now behaves differently (`feat(client): show recent sessions`, not `feat(client): add SessionList`). A pull request users won't notice still gets an honest title; its type (`refactor`, `ci`, `test`) tells readers to skip it.
+- **Cut the release from `main`** with the release pull request the rules describe, then tag and publish from the merged commit with generated release notes. Read them before publishing: a vague title shows up there, and a breaking change needs its upgrade steps added by hand. A broken release is followed by a new one, never by moving the tag.
 - **Publishing reaches users and can't be taken back**: ask the maintainer for each release.
 - **An NSH app**: [NSH-RELEASES.md](references/NSH-RELEASES.md) for `version` and `build`, packaging per platform, store uploads and updates.
 

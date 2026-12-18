@@ -17,7 +17,7 @@ App X Shell 每个仓库里"怎么把活干好"，写成 [Agent Skills](https://
 | 验证        | `codebase-verify`   | 像用户一样走一遍每条验收标准，留下证据                       |
 | 排错        | `codebase-debug`    | 先找到原因再修                                               |
 | 评审        | `codebase-review`   | 对照规范、对照约定，分两条线评审                             |
-| 交付        | `codebase-ship`     | 提交、PR、合并、CHANGELOG 和发布                             |
+| 交付        | `codebase-ship`     | 提交、PR 及其标题、合并、发布                                |
 | App X Shell | `appxshell-project` | 改动该放哪个仓库、起名、品牌素材、给用户看的文字             |
 
 技能会在对应阶段自己加载。`skills/code/` 是任何代码库都有的阶段，`skills/org/` 是 App X Shell 独有的部分。
