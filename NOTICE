@@ -1,0 +1,9 @@
+appxshell/skills
+Copyright 2026 The App X Shell Authors
+
+This product is licensed under the Apache License, Version 2.0.
+"App X Shell" and its logo are not licensed under Apache-2.0; see the trademark notes in appxshell/xshell.app.
+
+The codebase-* skills are adapted from aningdev/skills (https://github.com/aningdev/skills), Copyright (c) 2026
+aningdev, licensed under the MIT License, and include material adapted from the projects its README acknowledges,
+under their own licenses.
