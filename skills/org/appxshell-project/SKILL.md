@@ -11,7 +11,7 @@ The rules (which repository holds what, names, brand, languages, licenses) are i
 
 ## Where a change goes
 
-- **Find the owner first.** Something two shells need belongs in `ui` (interface) or `link-shell` (connectivity), not in each shell. Before building something shared, check NSH: windows, navigation, updates and system capabilities already come from it, and there is no shared app-skeleton layer.
+- **Find the owner first.** Something two shells need belongs in `ui` (interface) or `link` (connectivity), not in each shell. Before building something shared, check NSH: windows, navigation, updates and system capabilities already come from it, and there is no shared app-skeleton layer.
 - **When a change spans repositories**, open one pull request per repository, each linking the others, and say in each which must merge first.
 - **A rule that changes for every repository** changes in CONTRIBUTING, in both its languages. Skills here change only when a link or a method does.
 - **Interface rules** live in `ui`. Until they are written, follow the platform's own conventions and NSH's design guides (the `nsh-design-guides` skill from `longbridge/nsh`).
@@ -20,7 +20,7 @@ The rules (which repository holds what, names, brand, languages, licenses) are i
 
 1. **Read `brand/naming.md`** and check the name against existing products in `brand/products.json`, and against other companies' products and trademarks: "Xshell" is NetSarang's registered trademark, which is why the brand is App X Shell, always written in full. How others may use our names is in `TRADEMARKS.md` of appxshell/xshell.app.
 2. **Propose the name and its `<id>`** to the maintainer with your recommendation; a name reaches users and app stores and is hard to take back.
-3. **Once agreed, add the product to `brand/products.json`** first, then derive everything else from it: site, repository, package and app id from the `<id>`, colour and assets from the entry.
+3. **Once agreed, add the product to `brand/products.json`** first, then derive everything else from it: site, repository, package and app id from the `<id>`, colour and assets from the entry. A platform-layer piece that apps embed rather than install (`ui`, `link`) is not a product: it gets no entry, no product colour and no app icon, and follows the platform-layer section of `brand/naming.md` (`<id>.xshell`, `appxshell/<id>`, `xshell-<id>`).
 
 ## Brand assets
 
