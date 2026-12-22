@@ -11,6 +11,6 @@ check:
 fix:
 	bun fmt
 
-# Formats staged files on every commit, once per clone.
+# Fixes lint and formats staged files on every commit, once per clone.
 hooks:
 	git config core.hooksPath .githooks

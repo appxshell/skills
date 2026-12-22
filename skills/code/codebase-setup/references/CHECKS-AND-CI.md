@@ -36,7 +36,7 @@ Worth keeping however you get there:
 
 **Why:** a slow or flaky hook gets skipped, and then it catches nothing.
 
-**A way that works:** copy [pre-commit](../assets/pre-commit), which runs `bun fmt --staged`, to `.githooks/pre-commit` (executable), and add this script to `package.json`, so installing turns it on in every clone. A hook left in `.git/hooks` is never committed, so nobody else gets it.
+**A way that works:** copy [pre-commit](../assets/pre-commit), which runs `bun lint --staged --fix` and then `bun fmt --staged`, to `.githooks/pre-commit` (executable), and add this script to `package.json`, so installing turns it on in every clone. A hook left in `.git/hooks` is never committed, so nobody else gets it.
 
 ```json
 "prepare": "git config core.hooksPath .githooks || true"
@@ -46,7 +46,10 @@ Without a `package.json`, a `make hooks` target runs the same command once per c
 
 Principles:
 
-- **Staged files only**, so it stays fast however big the repo gets. `bun fmt --staged` formats them and stages them again; it refuses a file that also has unstaged changes, so nothing unfinished slips into the commit.
+- **Staged files only**, so it stays fast however big the repo gets. Both commands stage what they changed; they refuse to change a file that also has unstaged changes, so nothing unfinished slips into the commit.
+- **Lint before format.** A lint fix can leave a line that needs formatting; the other way round, that line gets committed.
+- **An error lint can't fix stops the commit**; a warning doesn't, and is left to `check`.
+- **Lint checks types, so generated types must exist first.** Where a framework generates them, `AGENTS.md` says what to run once in a new clone.
 - **Autofix is fine here.** It's the one place fixing runs unattended, and only on what's about to be committed.
 - **Leave the full `check` and `test` to CI.** A stack without a cheap hook can skip it.
 
