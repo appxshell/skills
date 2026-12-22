@@ -28,7 +28,7 @@
   recommended answer.
 - **Facts about NSH** come from NSH's docs (nsh.dev) and its own `nsh` skill; a skill here points there rather than
   copying APIs, and says which of NSH's pages a fact came from.
-- English, Markdown formatted by oxfmt.
+- English, Markdown formatted by `bun fmt`.
 
 ## Relation to aningdev/skills
 
@@ -42,7 +42,7 @@ What changed from upstream:
 - `codebase-git` and a new release skill merged into `codebase-ship`, covering commit to release; the NSH release facts
   are in its `references/NSH-RELEASES.md`.
 - `codebase-design`: the same principles in half the length (no diagrams, no separate relationships section).
-- `codebase-setup`: an NSH row in the toolchain table; `AGENTS.md` points to CONTRIBUTING instead of restating rules.
+- `codebase-setup`: Bun alone instead of Bun with vite-plus and Node.js, a monorepo as a choice where it fits, an NSH row in the toolchain table; `AGENTS.md` points to CONTRIBUTING instead of restating rules.
 - `codebase-lang`: NSH TSX is not React; NSH's own skill applies there.
 - `codebase-verify`: walking NSH apps on the platforms a change touches.
 - `codebase-debug`: description in the `Use when` form.

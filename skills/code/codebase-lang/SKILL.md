@@ -29,7 +29,7 @@ Read the file for the language you're touching:
 
 - `.py`: [PYTHON.md](references/PYTHON.md)
 - `.rs`: [RUST.md](references/RUST.md)
-- `.ts`, `.tsx`, `.js`, `.jsx`: [TYPESCRIPT.md](references/TYPESCRIPT.md); in an NSH app also NSH's `nsh` skill (`npx skills add longbridge/nsh`)
+- `.ts`, `.tsx`, `.js`, `.jsx`: [TYPESCRIPT.md](references/TYPESCRIPT.md); in an NSH app also NSH's `nsh` skill (`bunx skills add longbridge/nsh`)
 
 ## Before handing off
 

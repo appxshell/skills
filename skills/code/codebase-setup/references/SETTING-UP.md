@@ -26,6 +26,6 @@ The files every repository has are listed in [CONTRIBUTING](https://github.com/a
 - **Working here**: the facts that vary by repo: where issues live, where Agreements are kept, which other appxshell repositories it depends on. Not the organization's rules: one line points to CONTRIBUTING instead of restating them. When one of these grows past a few lines, move it to its own file and leave a one-line pointer.
 - **Constraints**: what an agent can't recover from the code and mustn't get wrong, each routed to when it matters ("When touching `apps/client/`, read its `AGENTS.md` first"). Once a tool can enforce one, move it into `check` and delete the line.
 - **Where to read**: `docs/GLOSSARY.md`, `docs/ARCHITECTURE.md`, then one pointer per area with its own `AGENTS.md` or README.
-- **The organization's conventions**: one line pointing to CONTRIBUTING for the rules and to [appxshell/skills](https://github.com/appxshell/skills) (`npx skills add appxshell/skills`) for how to work.
+- **The organization's conventions**: one line pointing to CONTRIBUTING for the rules and to [appxshell/skills](https://github.com/appxshell/skills) (`bunx skills add appxshell/skills`) for how to work.
 
 **Make sure it's read.** `AGENTS.md` is the one source; `CLAUDE.md` only points to it. Check that every agent tool in use actually loads it, nested files included: a root `CLAUDE.md` with its own content can stop a tool from reading `AGENTS.md` below it.

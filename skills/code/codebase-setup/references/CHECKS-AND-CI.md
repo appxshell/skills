@@ -23,7 +23,7 @@ Worth keeping however you get there:
 
 Principles:
 
-- **Staged files only**, so it stays fast however big the repo gets. In TypeScript, `vp staged` does this.
+- **Staged files only**, so it stays fast however big the repo gets. `bun fmt --staged` and `bun lint --fix --staged` do this.
 - **Autofix is fine here.** It's the one place fixing runs unattended, and only on what's about to be committed.
 - **Leave the full `check` and `test` to CI.** A stack without a cheap hook can skip it.
 
