@@ -8,25 +8,25 @@ App X Shell 每个仓库里"怎么把活干好"，写成 [Agent Skills](https://
 读取 Agent Skills 的 Agent 都能用。规范本身（PR、提交、语言、必备文件、发布、命名）只写在
 [CONTRIBUTING](https://github.com/appxshell/.github/blob/main/CONTRIBUTING.zh.md) 一处；技能只链接过去，补充每个阶段怎么做好。
 
-| 阶段        | 技能                | 管什么                                                       |
-| ----------- | ------------------- | ------------------------------------------------------------ |
-| 起步        | `codebase-setup`    | 工具链、`check`/`fix`/`test` 入口、CI、`AGENTS.md`           |
-| 定义需求    | `codebase-docs`     | 术语、架构、功能目标和验收标准、决策记录                     |
-| 设计        | `codebase-design`   | 深模块，接缝放在哪里                                         |
-| 编码        | `codebase-lang`     | TypeScript、Rust、Python 里格式化和 lint 查不出的问题        |
-| 验证        | `codebase-verify`   | 像用户一样走一遍每条验收标准，留下证据                       |
-| 排错        | `codebase-debug`    | 先找到原因再修                                               |
-| 评审        | `codebase-review`   | 对照规范、对照约定，分两条线评审                             |
-| 交付        | `codebase-ship`     | 提交、PR 及其标题、合并、发布                                |
-| App X Shell | `appxshell-project` | 改动该放哪个仓库、起名、品牌素材、给用户看的文字             |
+| 阶段        | 技能                | 管什么                                                |
+| ----------- | ------------------- | ----------------------------------------------------- |
+| 起步        | `codebase-setup`    | 工具链、`check`/`fix`/`test` 入口、CI、`AGENTS.md`    |
+| 定义需求    | `codebase-docs`     | 术语、架构、功能目标和验收标准、决策记录              |
+| 设计        | `codebase-design`   | 深模块，接缝放在哪里                                  |
+| 编码        | `codebase-lang`     | TypeScript、Rust、Python 里格式化和 lint 查不出的问题 |
+| 验证        | `codebase-verify`   | 像用户一样走一遍每条验收标准，留下证据                |
+| 排错        | `codebase-debug`    | 先找到原因再修                                        |
+| 评审        | `codebase-review`   | 对照规范、对照约定，分两条线评审                      |
+| 交付        | `codebase-ship`     | 提交、PR 及其标题、合并、发布                         |
+| App X Shell | `appxshell-project` | 改动该放哪个仓库、起名、品牌素材、给用户看的文字      |
 
 技能会在对应阶段自己加载。`skills/code/` 是任何代码库都有的阶段，`skills/org/` 是 App X Shell 独有的部分。
 
 ## 安装
 
 ```sh
-npx skills add appxshell/skills
-npx skills add longbridge/nsh    # NSH 的编码和设计指南，这些技能会引用它
+bunx skills add appxshell/skills
+bunx skills add longbridge/nsh    # NSH 的编码和设计指南，这些技能会引用它
 ```
 
 appxshell 每个仓库的 `AGENTS.md` 都写明了这套技能，Agent 进到仓库就知道要加载。
