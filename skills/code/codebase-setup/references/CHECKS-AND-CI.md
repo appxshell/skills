@@ -36,9 +36,17 @@ Worth keeping however you get there:
 
 **Why:** a slow or flaky hook gets skipped, and then it catches nothing.
 
+**A way that works:** copy [pre-commit](../assets/pre-commit), which runs `bun fmt --staged`, to `.githooks/pre-commit` (executable), and add this script to `package.json`, so installing turns it on in every clone. A hook left in `.git/hooks` is never committed, so nobody else gets it.
+
+```json
+"prepare": "git config core.hooksPath .githooks || true"
+```
+
+Without a `package.json`, a `make hooks` target runs the same command once per clone.
+
 Principles:
 
-- **Staged files only**, so it stays fast however big the repo gets. `bun fmt --staged` and `bun lint --fix --staged` do this.
+- **Staged files only**, so it stays fast however big the repo gets. `bun fmt --staged` formats them and stages them again; it refuses a file that also has unstaged changes, so nothing unfinished slips into the commit.
 - **Autofix is fine here.** It's the one place fixing runs unattended, and only on what's about to be committed.
 - **Leave the full `check` and `test` to CI.** A stack without a cheap hook can skip it.
 
