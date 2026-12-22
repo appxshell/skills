@@ -8,6 +8,7 @@ The App X Shell organization's conventions as Agent Skills: `skills/code/` (`cod
 - `make check`: every skill's format, layer, and links (`scripts/check_skills.py`), plus Markdown and JSON formatting.
   Reads only.
 - `make fix`: formats Markdown and JSON in place.
+- `make hooks`: once per clone, turns on `.githooks/pre-commit`, which formats staged files on every commit.
 
 ## Working here
 
