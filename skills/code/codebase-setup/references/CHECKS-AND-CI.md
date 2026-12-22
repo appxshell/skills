@@ -17,51 +17,18 @@ Worth keeping however you get there:
 
 ### Bun's formatter, linter and type checker
 
-**Goal:** every TypeScript project starts from the same strict settings, and what differs is a decision written next to the setting.
+**Goal:** every TypeScript project runs the same strict settings, so code moves between repositories without being reformatted.
 
-**Why:** Bun leaves its sorters, its stricter rules and several TypeScript checks off until a config turns them on, so a bare setup quietly checks less than it could.
+**Why:** Bun leaves its sorters, its stricter rules and several TypeScript checks off until a config turns them on, and settings that differ per repository drift.
 
-**A way that works:** start from this `bunfig.toml`. Every plugin named here is built in; nothing needs installing except `tailwindcss`, without which class sorting is silently skipped.
+**A way that works:** copy [bunfig.toml](../assets/bunfig.toml) to the repository's root as it is. It names no file of any project, and every plugin in it is built in.
 
-```toml
-[fmt]
-printWidth = 120
-jsdoc = true
-sortImports = true
-sortPackageJson = true
-sortTailwindcss = true # or a [fmt.sortTailwindcss] table with `stylesheet`, so the project's own tokens sort too
-
-[lint]
-typeAware = true
-typeCheck = true
-
-[lint.categories]
-correctness = "error"
-suspicious = "error"
-perf = "error"
-
-[lint.rules]
-"eqeqeq" = "error"
-"object-shorthand" = "error"
-"@typescript-eslint/consistent-type-imports" = "error"
-"@typescript-eslint/no-deprecated" = "error"
-"@typescript-eslint/no-import-type-side-effects" = "error"
-"@typescript-eslint/prefer-nullish-coalescing" = ["error", { ignorePrimitives = { boolean = true } }]
-"@typescript-eslint/prefer-optional-chain" = "error"
-"@typescript-eslint/return-await" = "error"
-"@typescript-eslint/switch-exhaustiveness-check" = "error"
-"import/no-cycle" = "error"
-"import/no-duplicates" = "error"
-"unicorn/prefer-node-protocol" = "error"
-"unicorn/prefer-string-replace-all" = "error"
-"@typescript-eslint/no-unsafe-type-assertion" = "off" # casts mark where parsed JSON gets its type
-"unicorn/consistent-function-scoping" = "off"
-```
-
-- In `tsconfig.json`, turn on what `strict` leaves off: `noUncheckedIndexedAccess`, `noImplicitOverride`, `noImplicitReturns`, `verbatimModuleSyntax`, `erasableSyntaxOnly`.
-- `check` runs `bun lint --max-warnings 0`, so a warning fails too.
-- Leave the `style`, `pedantic` and `restriction` categories off as a whole: their rules contradict each other and the formatter. Pick single rules from them.
-- The JSDoc formatter capitalizes a comment's first word, so don't start one with a path or a lowercase name.
+- **Generated files need no ignore list.** Have the generator write them already formatted, or end it with `bun fmt <file>`. What must stay untouched goes in `.prettierignore`, not in `bunfig.toml`.
+- **An exception for one line** is a `// eslint-disable-next-line <rule>` comment with its reason. When a rule is wrong for every project, change the shared file.
+- **Sorting classes needs `tailwindcss` installed**; without it the sorter is skipped silently. It puts a project's own tokens (`bg-primary`, `text-fd-foreground`) before Tailwind's classes, which changes nothing on screen.
+- **In `tsconfig.json`**, turn on what `strict` leaves off: `noUncheckedIndexedAccess`, `noImplicitOverride`, `noImplicitReturns`, `verbatimModuleSyntax`, `erasableSyntaxOnly`.
+- **`check` runs `bun lint --max-warnings 0`**, so a warning fails too.
+- **The JSDoc formatter capitalizes a comment's first word**, so don't start one with a path or a lowercase name.
 
 ### Pre-commit hook
 
